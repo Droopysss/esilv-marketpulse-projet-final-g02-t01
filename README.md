@@ -24,6 +24,101 @@ See [PROJECT_SCOPE.md](docs/PROJECT_SCOPE.md) for the project objectives, techni
 
 ## Project status
 
-Initial project scoping and development.
+The initial project specification and technical foundations have been prepared.
 
-Installation, execution and testing instructions will be completed during development.
+Market data retrieval, financial analytics and dashboard development are the next steps.
+
+Instructor validation of the selected financial instruments is pending.
+
+
+## Project structure
+
+- `src/config.py`: shared project configuration.
+- `src/data/`: market data retrieval and processing.
+- `src/analytics/`: financial calculations.
+- `src/app/`: interactive Dash dashboard.
+- `tests/`: automated tests.
+- `scripts/`: setup and quality checks.
+- `docs/`: project specification and module interfaces.
+- `.github/workflows/`: continuous integration.
+
+## Requirements
+
+- Python 3.12
+- Linux or GitHub Codespaces
+
+## Installation
+
+From the repository root, run:
+
+```bash
+./scripts/setup.sh
+source .venv/bin/activate
+```
+
+If virtual environment creation fails on Ubuntu because
+ensurepip is unavailable, install the missing package:
+
+```bash
+sudo apt update
+sudo apt install -y python3.12-venv
+```
+
+Then run the setup script again.
+
+Check the Python version:
+
+```bash
+python --version
+```
+
+## Tests and code quality
+
+Run all checks:
+
+```bash
+./scripts/check.sh
+```
+
+Individual commands:
+
+```bash
+python -m ruff check .
+python -m ruff format --check .
+python -m pytest -q
+```
+
+Tests use deterministic local data and do not require
+access to Yahoo Finance.
+
+## Continuous integration
+
+GitHub Actions is configured to run code quality checks,
+formatting checks and automated tests on all pushes
+and on pull requests targeting main.
+
+## Module interfaces
+
+The shared module interfaces are documented in
+[INTERFACES.md](docs/INTERFACES.md).
+
+## Application launch
+
+The planned launch command is:
+
+```bash
+python -m src.app.dashboard
+```
+
+The dashboard is not implemented yet.
+
+## Contribution workflow
+
+1. Select an assigned GitHub issue.
+2. Update the main branch.
+3. Create a dedicated feature branch.
+4. Implement and test the assigned functionality.
+5. Commit and push the changes.
+6. Open a pull request linked to the issue.
+7. Request a review from another team member.
+8. Merge after approval and successful CI checks.
