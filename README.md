@@ -24,9 +24,9 @@ See [PROJECT_SCOPE.md](docs/PROJECT_SCOPE.md) for the project objectives, techni
 
 ## Project status
 
-The initial project specification and technical foundations have been prepared.
+Market data retrieval, financial analytics and the Dash dashboard are implemented.
 
-Market data retrieval, financial analytics and dashboard development are the next steps.
+Final integration and delivery checks are the next steps.
 
 Instructor validation of the selected financial instruments is pending.
 
@@ -104,13 +104,21 @@ The shared module interfaces are documented in
 
 ## Application launch
 
-The planned launch command is:
+From the repository root, with the virtual environment activated:
 
 ```bash
 python -m src.app.dashboard
 ```
 
-The dashboard is not implemented yet.
+Then open http://127.0.0.1:8050 in a browser. In GitHub Codespaces,
+open the forwarded port 8050 from the Ports tab.
+
+An internet connection is required to download prices from Yahoo Finance.
+Prices are downloaded once, when the page is first opened. If the download
+fails, the dashboard displays a message: reload the page to try again.
+
+The selected period must contain at least two trading days.
+Performance is recalculated from the first trading day of that period.
 
 ## Contribution workflow
 
