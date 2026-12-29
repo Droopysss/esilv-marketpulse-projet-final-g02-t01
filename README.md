@@ -28,7 +28,7 @@ The application is complete: market data retrieval, financial analytics and the 
 
 The final version is identified by the `v1.0.0` tag.
 
-The selected financial instruments have been validated by the instructor.
+Instructor validation of the selected financial instruments is pending.
 
 
 ## Project structure
