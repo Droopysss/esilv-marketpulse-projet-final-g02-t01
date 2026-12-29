@@ -24,9 +24,9 @@ See [PROJECT_SCOPE.md](docs/PROJECT_SCOPE.md) for the project objectives, techni
 
 ## Project status
 
-Market data retrieval, financial analytics and the Dash dashboard are implemented.
+The application is complete: market data retrieval, financial analytics and the Dash dashboard are implemented and integrated.
 
-Final integration and delivery checks are the next steps.
+The final version is identified by the `v1.0.0` tag.
 
 Instructor validation of the selected financial instruments is pending.
 
@@ -119,6 +119,29 @@ fails, the dashboard displays a message: reload the page to try again.
 
 The selected period must contain at least two trading days.
 Performance is recalculated from the first trading day of that period.
+
+## Known limitations
+
+- The application depends on Yahoo Finance. If the service is unavailable, no price is displayed.
+- The observation period is fixed in `src/config.py` (2025-12-19 to 2026-12-18). The date selector only works inside this period.
+- Prices are adjusted for stock splits but not for dividends: the results show price performance, not total return.
+- Only dates available for the three series are kept. Missing prices are not filled.
+- Prices stay in memory while the application is running. Restart it to download them again.
+- Daily returns are calculated by the analytics module but are not displayed in the dashboard.
+- The application runs locally with the Dash development server and is not deployed.
+
+## Contributions
+
+| Issue | Work | Developer | Pull request | Reviewer |
+| --- | --- | --- | --- | --- |
+| [#1](https://github.com/Droopysss/esilv-marketpulse-projet-final-g02-t01/issues/1) | Project scope and backlog | Alexis Jacques | [#7](https://github.com/Droopysss/esilv-marketpulse-projet-final-g02-t01/pull/7) | Paul Courty |
+| [#2](https://github.com/Droopysss/esilv-marketpulse-projet-final-g02-t01/issues/2) | Project foundations and CI | Alexis Jacques | [#8](https://github.com/Droopysss/esilv-marketpulse-projet-final-g02-t01/pull/8) | Paul Courty |
+| [#3](https://github.com/Droopysss/esilv-marketpulse-projet-final-g02-t01/issues/3) | Market data | Alban Murat | [#9](https://github.com/Droopysss/esilv-marketpulse-projet-final-g02-t01/pull/9) | Alexis Jacques |
+| [#4](https://github.com/Droopysss/esilv-marketpulse-projet-final-g02-t01/issues/4) | Financial analytics | Josephine Sauve | [#10](https://github.com/Droopysss/esilv-marketpulse-projet-final-g02-t01/pull/10) | Alban Murat |
+| [#5](https://github.com/Droopysss/esilv-marketpulse-projet-final-g02-t01/issues/5) | Dash dashboard | Paul Courty | [#11](https://github.com/Droopysss/esilv-marketpulse-projet-final-g02-t01/pull/11) | Josephine Sauve |
+| [#6](https://github.com/Droopysss/esilv-marketpulse-projet-final-g02-t01/issues/6) | Final integration | Paul Courty | Linked in the issue | Josephine Sauve |
+
+Each pull request contains the corresponding commits and review.
 
 ## Contribution workflow
 
