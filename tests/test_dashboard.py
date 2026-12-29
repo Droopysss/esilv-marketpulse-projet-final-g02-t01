@@ -60,16 +60,25 @@ def test_invalid_period_shows_message(offline_data, start, end, message):
     assert message in result.children
 
 
+def read_cards(section):
+    """Return the value displayed for each instrument."""
+    return {card.children[0].children: card.children[1].children for card in section}
+
+
 def test_full_period_indicators(offline_data):
-    text = str(dashboard.update_dashboard("2026-01-01", "2026-01-06"))
+    results = dashboard.update_dashboard("2026-01-01", "2026-01-06")
 
     # Cumulative performance: 220/100, 36/50 and 1050/1000.
-    assert "+120.00%" in text
-    assert "-28.00%" in text
-    assert "+5.00%" in text
+    assert read_cards(results[2].children) == {
+        "Microsoft (MSFT)": "+120.00%",
+        "NVIDIA (NVDA)": "-28.00%",
+        "NASDAQ Composite (^IXIC)": "+5.00%",
+    }
     # Differences with the benchmark, in points.
-    assert "+115.00 pts" in text
-    assert "-33.00 pts" in text
+    assert read_cards(results[4].children) == {
+        "Microsoft (MSFT)": "+115.00 pts",
+        "NVIDIA (NVDA)": "-33.00 pts",
+    }
 
 
 def test_sub_period_uses_a_new_reference(offline_data):
